@@ -1,6 +1,6 @@
 # mediforme-chatbot-rag wiki
 
-Mediforme Chatbot RAG Service 의 설계·검증 기록 모음입니다.
+Mediforme Chatbot RAG Service 의 설계·검증 로그입니다.
 
 ## 검증·평가
 - [RAG 파이프라인 종단 검증](RAG-파이프라인-종단-검증) — Phase C-2 ingest CLI 와 /retrieve 의 end-to-end 동작 검증, MFDS endpoint 디버깅 과정 포함
