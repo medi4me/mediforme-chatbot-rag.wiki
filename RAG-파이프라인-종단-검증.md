@@ -102,7 +102,32 @@ uv run python -m mediforme_chatbot_rag.ingestion.run \
 - **fix(ingestion): MFDS endpoint 수정** ([#17](https://github.com/medi4me/mediforme-chatbot-rag/issues/17) / PR [#18](https://github.com/medi4me/mediforme-chatbot-rag/pull/18)) — 이번 검증 과정에서 발견·수정
 - **backend_medi 의 MfdsMedicineClient buildUrl() 도 같은 버그 가능성** — 별도 레포 수정 필요 정황
 
+## 1차 정량 평가 결과
+
+평가 프레임워크([#19](https://github.com/medi4me/mediforme-chatbot-rag/issues/19) / PR [#20](https://github.com/medi4me/mediforme-chatbot-rag/pull/20)) 를 붙여 손으로 만든 30개 쿼리(한국어 15 / 영어 15) 로 첫 측정을 진행했습니다.
+
+### 측정 결과
+
+| 분할 | N | Recall@5 | Recall@10 | MRR |
+|---|---|---|---|---|
+| en | 15 | 0.667 | 0.733 | 0.520 |
+| ko | 15 | 0.467 | 0.533 | 0.250 |
+| **전체** | 30 | 0.567 | 0.633 | 0.385 |
+
+**Latency** (검색 단일 호출, 모델 사전 로드): p50 11.2ms / p95 400.7ms
+
+### 해석
+- **한국어/영어 격차가 뚜렷합니다.** Recall@10 에서 약 20%p, MRR 에서 약 2배 차이가 납니다. 정성 관찰 단계에서 보였던 "한국어 brand name 매칭이 약하다" 는 직관이 숫자로 확인됐습니다.
+- **위고비/오젬픽 같은 영어 brand 약은 한국어 검색에서 잘 안 잡힙니다.** "위고비 부작용" 같은 쿼리에서 top-5 안에 위고비 청크가 들어오지 않는 현상을 확인했습니다 (인덱스에는 162개 청크가 있음에도). SBERT 다국어 모델이 한국어 brand 토큰과 영어 brand 토큰을 같은 의미로 매핑하지 못하는 구조적 한계입니다.
+- **운영 보완**: backend_medi 가 사용자 질의에서 약 이름을 인식해 generic / 영문 brand 로 정규화한 뒤 `/retrieve` 의 `drug_id` 필터로 넘기는 패턴이 가장 정석입니다. 이름 정규화는 backend_medi 의 RxNormMedicineSearchAdapter 책임 영역과 정합적입니다.
+- **Latency** 는 평균 11ms 로 충분히 빠르나 p95 가 400ms 로 튑니다. 표본이 30개라 일부 outlier 의 영향이 큽니다. 표본을 늘리거나 워밍업을 강화하면 안정될 것으로 보입니다.
+
+### 다음 측정 사이클에서 보고 싶은 것
+- 한국어 brand 정규화를 backend_medi 통합 후에 적용했을 때의 한국어 점수 변화
+- 모델 교체(BGE-M3 등) 시 한국어 점수 회복 가능성
+- 표본을 50~80개로 늘렸을 때 카테고리별 점수 분포
+
 ## 다음 단계
-- **검색 성능 정량 평가** — 테스트 쿼리 ~20-30개에 Recall@K / MRR 측정 (별도 이슈)
 - **MFDS 시드 정제** — 식약처 등재명에 정확히 매칭되도록 7개 항목 갱신
 - **backend_medi 통합** — HttpRagClient + ChatbotRagClient 포트 작업 (다른 레포)
+- **모델·청킹 전략 비교 실험** — 1차 평가 점수를 베이스라인으로 두고 BGE-M3 등 후보 모델 교체 시 점수 변동 측정
