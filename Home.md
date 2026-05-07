@@ -3,7 +3,9 @@
 Mediforme Chatbot RAG Service 의 설계·검증 로그입니다.
 
 ## 검증·평가
-- [RAG 파이프라인 종단 검증](RAG-파이프라인-종단-검증) — Phase C-2 ingest CLI 와 /retrieve 의 end-to-end 동작 검증, MFDS endpoint 디버깅 과정 포함
+- [RAG 파이프라인 종단 검증](RAG-파이프라인-종단-검증) — Phase C-2 ingest CLI 와 /retrieve 의 end-to-end 동작 검증, MFDS endpoint 디버깅, 1차/2차 정량 평가
+- [BGE-M3 임베딩 모델 적용](BGE-M3-임베딩-모델-적용) — 다국어 임베딩 후보 비교 후 BGE-M3 도입, OOM 디버깅, 적용 결과
+- [모델 비교 — mpnet vs BGE-M3](모델-비교-mpnet-vs-BGE-M3) — 같은 쿼리 셋으로 두 모델 점수·Latency·인덱스 비용 한 자리 비교
 
 ## 외부 링크
 - [백엔드 위키 5.6 — Chatbot RAG 도입 설계 (Phase B)](https://github.com/medi4me/backend_medi/wiki/5.6-기술-의사결정-(Decisions)-‐-Chatbot-RAG-도입-설계)
