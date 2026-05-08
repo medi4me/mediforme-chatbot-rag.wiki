@@ -7,6 +7,7 @@ Mediforme Chatbot RAG Service 의 설계·검증 로그입니다.
 - [BGE-M3 임베딩 모델 적용](BGE-M3-임베딩-모델-적용) — 다국어 임베딩 후보 비교 후 BGE-M3 도입, OOM 디버깅, 적용 결과
 - [모델 비교 — mpnet vs BGE-M3](모델-비교-mpnet-vs-BGE-M3) — 같은 쿼리 셋으로 두 모델 점수·Latency·인덱스 비용 한 자리 비교
 - [청크 헤더 prepend 효과](청크-헤더-prepend-효과) — 청크 텍스트에 약 이름 헤더 prepend 했을 때 한국어 매칭 회복 효과 측정
+- [시드 확장 효과 (~620종)](시드-확장-효과) — 시드 80 → 620 확장 후 평가 점수 변화. 커버리지 vs 정밀도 트레이드오프
 
 ## 외부 링크
 - [백엔드 위키 5.6 — Chatbot RAG 도입 설계 (Phase B)](https://github.com/medi4me/backend_medi/wiki/5.6-기술-의사결정-(Decisions)-‐-Chatbot-RAG-도입-설계)
