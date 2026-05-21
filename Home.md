@@ -10,6 +10,7 @@ Mediforme Chatbot RAG Service 의 설계·검증 로그입니다.
 - [시드 확장 효과 (~620종)](시드-확장-효과) — 시드 80 → 620 확장 후 평가셋 30으로 측정한 한계
 - [평가셋 80 확장 결과](평가셋-80-확장-결과) — 평가셋 30 → 80 확장으로 시드 확장의 진짜 가치 측정. 새 카테고리(항암·biologics·항바이러스) 회복 확인
 - [drug_id 필터 alias 매칭 효과](drug_id-alias-매칭-효과) — drug_id 필터에 brand·generic OR 매칭 추가. ON 모드 R@10 0.125 → 0.625 회복
+- [RAG 구성 종합 비교 (ablation)](RAG-구성-종합-비교) — 모델·헤더·시드·필터를 시드620·80쿼리 한 조건에서 통일 측정. 채택 구성(BGE-M3+헤더+시드620+alias) 정당화
 
 ## 외부 링크
 - [백엔드 위키 5.6 — Chatbot RAG 도입 설계 (Phase B)](https://github.com/medi4me/backend_medi/wiki/5.6-기술-의사결정-(Decisions)-‐-Chatbot-RAG-도입-설계)
